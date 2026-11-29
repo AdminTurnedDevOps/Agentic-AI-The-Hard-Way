@@ -1,0 +1,8 @@
+# The repo root ignores *.txt; the requirements files are needed to build the image.
+!requirements.txt
+!requirements-dev.txt
+
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/

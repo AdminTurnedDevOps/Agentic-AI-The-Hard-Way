@@ -1,0 +1,123 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mcp-frontend
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: mcp-frontend
+  namespace: mcp-frontend
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mcp-frontend-ingress
+  namespace: mcp-frontend
+spec:
+  podSelector:
+    matchLabels:
+      app: mcp-frontend
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: ate-system
+      podSelector:
+        matchLabels:
+          app: atenet-egress
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kagent
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: kagent
+          app.kubernetes.io/component: controller
+    ports:
+    - protocol: TCP
+      port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-frontend
+  namespace: mcp-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mcp-frontend
+  template:
+    metadata:
+      labels:
+        app: mcp-frontend
+    spec:
+      serviceAccountName: mcp-frontend
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+      containers:
+      - name: mcp-frontend
+        image: mcp-frontend:replace-me
+        env:
+        - name: ROUTER_URL
+          value: https://atenet-router.ate-system.svc:443
+        - name: TARGET_ACTOR
+          value: mcp/testmcp-1
+        ports:
+        - name: http
+          containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: [ALL]
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - name: substrate-servicedns
+          mountPath: /run/substrate-servicedns
+          readOnly: true
+        - name: substrate-podidentity
+          mountPath: /run/substrate-podidentity
+          readOnly: true
+      volumes:
+      - name: substrate-servicedns
+        projected:
+          sources:
+          - clusterTrustBundle:
+              signerName: servicedns.podcert.ate.dev/identity
+              labelSelector:
+                matchLabels:
+                  podcert.ate.dev/canarying: live
+              path: trust-bundle.pem
+      - name: substrate-podidentity
+        projected:
+          defaultMode: 0440
+          sources:
+          - podCertificate:
+              signerName: podidentity.podcert.ate.dev/identity
+              keyType: ECDSAP256
+              credentialBundlePath: credential-bundle.pem
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcp-frontend
+  namespace: mcp-frontend
+spec:
+  selector:
+    app: mcp-frontend
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http

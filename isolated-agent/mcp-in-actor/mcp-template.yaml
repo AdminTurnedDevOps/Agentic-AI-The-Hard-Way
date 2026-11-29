@@ -1,0 +1,20 @@
+metadata:
+  atespace: mcp
+  name: my-mcp
+workerSelector:
+  matchLabels:
+    kagent.dev/worker-pool-name: kagent-default
+    kagent.dev/worker-pool-namespace: kagent
+containers:
+- name: mcp
+  image: docker.io/adminturneddevops/testmcp:0.1.0@sha256:5c56cc1cf60d140eff36af59a57732ca6931c2d82373fbebf7e289ef6aaefa5d
+  wakeupProbe:
+    httpGet:
+      path: /healthz
+      port: 80
+resources:
+  limits:
+    cpuMillicores: 500
+    memoryBytes: 268435456   # 256Mi
+snapshotConfig:
+  preferredFidelity: SNAPSHOT_FIDELITY_MEMORY

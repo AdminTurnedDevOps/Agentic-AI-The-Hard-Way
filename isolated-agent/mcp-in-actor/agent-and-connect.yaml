@@ -1,0 +1,54 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: RemoteMCPServer
+metadata:
+  name: lab-mcp
+  namespace: kagent
+spec:
+  description: MCP server running as a Substrate Actor
+  url: http://mcp-frontend.mcp-frontend.svc.cluster.local:8080/mcp
+  protocol: STREAMABLE_HTTP
+  timeout: 90s
+---
+apiVersion: api.kagent.dev/v1alpha3
+kind: Harness
+metadata:
+  name: mcp-lab
+  namespace: kagent
+spec:
+  kagent: {}
+  substrate:
+    workerPoolRef:
+      name: kagent-default
+    snapshotPolicy:
+      location: s3://ate-snapshots/kagent/mcp-lab/
+---
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: mcp-lab
+  namespace: kagent
+spec:
+  description: Call an MCP server running in a Substrate Actor.
+  modelConfig:
+    name: default-model-config
+  systemPrompt: Use the add and echo MCP tools when the user asks to add numbers or echo a message.
+  tools:
+  - mcp:
+      server:
+        kind: RemoteMCPServer
+        name: lab-mcp
+      tools:
+      - add
+      - echo
+---
+apiVersion: api.kagent.dev/v1alpha3
+kind: Agent
+metadata:
+  name: mcp-lab
+  namespace: kagent
+spec:
+  template:
+    ref:
+      name: mcp-lab
+  harnessRef:
+    name: mcp-lab

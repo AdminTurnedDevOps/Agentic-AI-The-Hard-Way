@@ -1,0 +1,19 @@
+[project]
+name = "testmcp"
+version = "0.1.0"
+description = "Small FastMCP server for testing MCP on Agent Substrate"
+requires-python = ">=3.13"
+dependencies = ["fastmcp==4.2.6"]
+
+[dependency-groups]
+dev = ["mypy==2.4.1", "pytest==9.2.0", "pytest-asyncio==1.5.0"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["server.py", "tests"]
