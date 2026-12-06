@@ -127,6 +127,7 @@ The labs within this section go over Agent Substrate in a standalone fashion. No
 13. [Multi-Cluster Placement and Failover](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/isolated-agent-substrate/multi-cluster-failover.md)
 14. [Pick Up Where You Left Off: Suspend and Resume a Session](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/isolated-agent-substrate/suspend-resume-workbench.md)
 15. [Recover an Actor From Worker Loss](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/isolated-agent-substrate/recover-worker-loss.md)
+16. [Agent Workspaces That Outlive Their Worker](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/isolated-agent-substrate/external-volumes.md)
 
 ## Running Agentic
 
