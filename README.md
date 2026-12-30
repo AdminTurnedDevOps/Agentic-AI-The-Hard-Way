@@ -8,6 +8,13 @@ This tutorial contains full, real-world scenarios for Agentic infrastructure & w
 
 ![Agentic AI workloads architecture: AI agent, orchestrator, and task execution with feedback and human-in-the-loop review](images/banner.png)
 
+- [Architecture Patterns](#architecture-patterns)
+- [Hands-On Labs](#labs)
+  - [Agentic Sandboxing & Infrastructure](#agentic-sandboxing--infrastructure)
+  - [Running Agentic](#running-agentic)
+- [Workstation Setup](#ai-workstation-setup)
+- [Prerequisites](prerequisites.md)
+
 ## The Scenarios
 
 There will be four scenarios that you can follow throughout this tutorial:
@@ -77,6 +84,25 @@ Before going into the specific Agentic labs, there are a few prereqs.
 If you don't already have a Kubernetes cluster running, you can use the Terraform configurations below to create a cluster in Azure, AWS, or GCP.
 
 [Kubernetes Cluster Creation](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/k8s-terraform/setup.md)
+
+## Architecture Patterns
+
+Start with a design question, then follow the linked labs to try the approach.
+
+- [Agent Execution & Isolation](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/agent-execution-isolation.md)
+  - Which parts of an agent run need their own sandbox?
+- [Identity & Security](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/identity-security.md)
+  - Who can call an agent, and what can it access?
+- [MCP & Tool Infrastructure](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/mcp-tool-infrastructure.md)
+  - Which tools should share a server?
+- [AI Gateway & Inference](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/ai-gateway-inference.md)
+  - Where should model requests and credentials meet?
+- [State & Memory](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/state-memory.md)
+  - What needs to survive between turns?
+- [Reliability & Resilience](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/reliability-resilience.md)
+  - What can an agent safely retry after a crash?
+- [Cost & Performance](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/cost-performance.md)
+  - When is it worth keeping idle workers ready?
 
 ## AI Workstation Setup
 
