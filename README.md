@@ -91,18 +91,31 @@ Start with a design question, then follow the linked labs to try the approach.
 
 - [Agent Execution & Isolation](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/agent-execution-isolation.md)
   - Which parts of an agent run need their own sandbox?
+  - [AAAP-002 · One sandbox per run](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/agent-execution-isolation/sandbox-per-run.md)
 - [Identity & Security](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/identity-security.md)
   - Who can call an agent, and what can it access?
+  - [AAAP-003 · Delegated authorization](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/identity-security/delegated-authorization.md)
 - [MCP & Tool Infrastructure](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/mcp-tool-infrastructure.md)
   - Which tools should share a server?
+  - [AAAP-004 · Privilege-separated MCP tools](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/mcp-tool-infrastructure/privilege-separated-tools.md)
 - [AI Gateway & Inference](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/ai-gateway-inference.md)
   - Where should model requests and credentials meet?
+  - [AAAP-005 · Gateway credential injection](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/ai-gateway-inference/credential-injection.md)
 - [State & Memory](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/state-memory.md)
   - What needs to survive between turns?
+  - [AAAP-006 · Versioned agent workspaces](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/state-memory/durable-workspace.md)
 - [Reliability & Resilience](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/reliability-resilience.md)
   - What can an agent safely retry after a crash?
+  - [AAAP-001 · Stateful agent recovery](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/reliability-resilience/stateful-agent-recovery.md)
+  - [AAAP-008 · Bounded autonomous remediation](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/reliability-resilience/bounded-remediation.md)
 - [Cost & Performance](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/cost-performance.md)
   - When is it worth keeping idle workers ready?
+  - [AAAP-007 · Warm worker pools](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/cost-performance/warm-worker-pools.md)
+
+## Pattern Resources
+
+- [Field tests and results](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/field-tests.md)
+- [Pattern template](https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/blob/main/architecture-patterns/template.md)
 
 ## AI Workstation Setup
 

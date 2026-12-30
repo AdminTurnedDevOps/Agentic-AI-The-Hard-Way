@@ -36,6 +36,16 @@ Run every command from `site/`. The build reads the repo root at `..`.
 - Links to `github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way/(blob|tree)/main/...` become site links. A link to a missing file fails the build.
 - Pages not linked from the README are built but left out of the navigation; the build lists them as warnings.
 
+### Architecture Patterns
+
+Under `## Architecture Patterns` in the root README, each top-level link opens a category index. Nest a design question as plain text and individual pattern links beneath it. Use the same GitHub file URL format as the labs. The home page lists categories in README order. The sidebar includes their articles, with separate previous and next sequences for categories and articles.
+
+Follow the [pattern template](../architecture-patterns/template.md). Store each article under `architecture-patterns/<category>/`, with its SVGs in the sibling `images/` directory so image-only edits trigger the existing workflow. Link the article from the category index too.
+
+In the article, use inline links to existing labs, for example `[Recover an Actor](../../isolated-agent-substrate/recover-worker-loss.md)`. For folder labs, use the GitHub tree URL from the README. The site generates return links from article references. Only scenarios under Hands-On Labs contribute to track counts.
+
+The README section `## Pattern Resources` supplies the template and [field tests](../architecture-patterns/field-tests.md). Keep submitted results separate from proposed checks. The two local experiment programs run independently of the site build.
+
 ## Deploy
 
 1. `make infra-plan`, review the plan, then `make infra-apply`. This creates the resource group, the Static Web App (Free), the Azure DNS zone, and the apex domain records.
@@ -70,7 +80,7 @@ Point the domain's nameservers back to Squarespace first, or the domain stops re
 site/
   src/lib/        README parser, routes, variables, repo access
   src/plugins/    remark plugins (links, code variables, H1 demotion)
-  src/pages/      home (pick a track), tracks/[track] (its scenarios), [...slug] (labs and folders), 404
+  src/pages/      home (patterns, labs and setup), tracks/[track] (its scenarios), [...slug] (categories, labs and folders), 404
   src/scripts/    client scripts (copy, fill-in, search, theme, arrow)
   scripts/        post-build: CSP config, link check
   tests/          unit (vitest) and e2e (Playwright)

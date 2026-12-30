@@ -4,7 +4,7 @@ import LabLayout from '../layouts/LabLayout.astro';
 import ComingSoon from '../components/ComingSoon.astro';
 import { REPO_ROOT, folderDirs, folderFiles, loadSiteNav } from '../lib/repo';
 import { githubUrl, repoPathToRoute } from '../lib/routes';
-import { findGroupForRoute, flattenLabs } from '../lib/readme-nav';
+import { findGroupForRoute, pageSequence } from '../lib/readme-nav';
 import { renderCodeBlock } from '../lib/code-html';
 import { pageTitle } from '../lib/titles';
 
@@ -35,7 +35,7 @@ const route = repoPathToRoute(repoPath, kind);
 const found = findGroupForRoute(loadSiteNav(), route);
 const body = props.kind === 'md' ? props.entry.body ?? '' : '';
 const title = pageTitle(found?.item.title ?? null, body, repoPath);
-const labs = found ? flattenLabs(found.group) : [];
+const { pages: labs, noun } = found ? pageSequence(found.group, found.item) : { pages: [], noun: 'page' };
 const index = labs.findIndex((l) => l.route === route);
 
 const isEmpty = props.kind === 'md' && !body.trim();
@@ -50,6 +50,7 @@ const folderContents = await Promise.all(folderEntries.map(async (e) => (await r
 ---
 <LabLayout
   title={title}
+  noun={noun}
   route={route}
   github={githubUrl(repoPath, kind)}
   group={found?.group ?? null}

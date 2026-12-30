@@ -1,4 +1,10 @@
-# Inject provider credentials at the gateway
+# Where should model requests and credentials meet?
+
+- [AAAP-005 · Gateway credential injection](ai-gateway-inference/credential-injection.md) — Bind provider credentials to one approved upstream.
+
+## Field example
+
+### Inject provider credentials at the gateway
 
 An agent needs model access while running code supplied by a user. A provider key available to the agent process could also be read by that code.
 

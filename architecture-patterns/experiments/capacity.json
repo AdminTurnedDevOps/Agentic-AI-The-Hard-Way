@@ -1,0 +1,56 @@
+[
+  {
+    "slots": 24,
+    "resumeMs": 0,
+    "burst": false,
+    "accepted": 2400,
+    "rejected": 0,
+    "p95Ms": 180,
+    "slotSecondsPerCompletion": 2
+  },
+  {
+    "slots": 12,
+    "resumeMs": 40,
+    "burst": false,
+    "accepted": 2400,
+    "rejected": 0,
+    "p95Ms": 220,
+    "slotSecondsPerCompletion": 1
+  },
+  {
+    "slots": 4,
+    "resumeMs": 40,
+    "burst": false,
+    "accepted": 2400,
+    "rejected": 0,
+    "p95Ms": 220,
+    "slotSecondsPerCompletion": 0.333
+  },
+  {
+    "slots": 24,
+    "resumeMs": 0,
+    "burst": true,
+    "accepted": 2400,
+    "rejected": 0,
+    "p95Ms": 180,
+    "slotSecondsPerCompletion": 2
+  },
+  {
+    "slots": 12,
+    "resumeMs": 40,
+    "burst": true,
+    "accepted": 2400,
+    "rejected": 0,
+    "p95Ms": 440,
+    "slotSecondsPerCompletion": 1
+  },
+  {
+    "slots": 4,
+    "resumeMs": 40,
+    "burst": true,
+    "accepted": 800,
+    "rejected": 1600,
+    "p95Ms": 440,
+    "slotSecondsPerCompletion": 1
+  }
+]

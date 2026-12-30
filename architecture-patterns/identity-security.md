@@ -1,4 +1,10 @@
-# Separate caller permissions from agent permissions
+# Who can call an agent, and what can it access?
+
+- [AAAP-003 · Delegated authorization](identity-security/delegated-authorization.md) — Limit an agent to the authority of its caller and its own workload identity.
+
+## Field example
+
+### Separate caller permissions from agent permissions
 
 An engineer can ask a deployment agent for status. That permission alone should never let the engineer trigger a rollout through the agent.
 

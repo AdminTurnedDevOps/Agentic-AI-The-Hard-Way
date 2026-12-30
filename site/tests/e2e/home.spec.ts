@@ -4,6 +4,40 @@ import { firstLabRoute } from '../../src/lib/readme-nav';
 
 const nav = loadSiteNav();
 
+test('guide navigation and categories work on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await expect(page.locator('.site-nav a')).toHaveText([
+    'Architecture Patterns', 'Hands-On Labs', 'Workstation Setup', 'Prerequisites', 'GitHub',
+  ]);
+  await expect(page.locator('#architecture-patterns > .nav-list a')).toHaveText([
+    'Agent Execution & Isolation', 'Identity & Security', 'MCP & Tool Infrastructure',
+    'AI Gateway & Inference', 'State & Memory', 'Reliability & Resilience', 'Cost & Performance',
+  ]);
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await page.locator('#architecture-patterns a', { hasText: 'Reliability & Resilience' }).click();
+  await expect(page.locator('.lab-meta')).toContainText('category 6 of 7');
+  await page.locator('.prose a', { hasText: 'AAAP-001' }).click();
+  await expect(page.locator('.lab-meta')).toContainText('pattern');
+  await expect(page.locator('.prose img')).toHaveCount(3);
+  for (const image of await page.locator('.prose img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await page.locator('.prose a[href="/isolated-agent-substrate/recover-worker-loss/"]').click();
+  await expect(page.locator('.lab-meta')).toContainText('Agentic Sandboxing & Infrastructure');
+  await page.locator('.related-patterns a', { hasText: 'AAAP-001' }).click();
+  await expect(page.locator('h1')).toContainText('Stateful agent recovery');
+});
+
+test('search finds pattern content', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('searchbox').fill('dedicated and pooled workers');
+  await expect(page.locator('[data-search-results] a[href="/architecture-patterns/cost-performance/"]')).toBeVisible();
+});
+
 test('home offers every README track and lists its scenarios, not their labs', async ({ page }) => {
   await page.goto('/');
   for (const track of nav.tracks) {

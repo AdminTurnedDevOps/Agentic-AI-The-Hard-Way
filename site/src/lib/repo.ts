@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { navRepoPaths, parseReadmeNav, type RepoFs, type SiteNav } from './readme-nav';
+import { navRepoPaths, parseReadmeNav, patternsByLab, type LabItem, type RepoFs, type SiteNav } from './readme-nav';
 import { findImageRefs, findOrphanPages, findUnreferencedImages } from './content-report';
 import { collectTreeLinks } from './routes';
 
@@ -45,11 +45,13 @@ export function repoFs(root: string): RepoFs {
   };
 }
 
-const navCache = new Map<string, SiteNav>();
-export function loadSiteNav(root: string = REPO_ROOT): SiteNav {
+type SiteIndex = SiteNav & { patternsByLab: Map<string, LabItem[]> };
+const navCache = new Map<string, SiteIndex>();
+export function loadSiteNav(root: string = REPO_ROOT): SiteIndex {
   let nav = navCache.get(root);
   if (!nav) {
-    nav = parseReadmeNav(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), repoFs(root));
+    const parsed = parseReadmeNav(readText(root, 'README.md'), repoFs(root));
+    nav = { ...parsed, patternsByLab: patternsByLab(parsed, (file) => readText(root, file)) };
     navCache.set(root, nav);
   }
   return nav;

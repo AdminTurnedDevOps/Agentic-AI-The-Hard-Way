@@ -1,4 +1,11 @@
-# Recover from a checkpoint without repeating a tool call
+# What can an agent safely retry after a crash?
+
+- [AAAP-001 · Stateful agent recovery](reliability-resilience/stateful-agent-recovery.md) — Reconcile tool effects before replaying a turn.
+- [AAAP-008 · Bounded autonomous remediation](reliability-resilience/bounded-remediation.md) — Authorize a narrow repair and verify its outcome.
+
+## Field example
+
+### Recover from a checkpoint without repeating a tool call
 
 An agent creates a ticket and crashes before recording the ticket number. Restoring the last completed turn leaves the ticket in place. Replaying the turn can create a duplicate.
 

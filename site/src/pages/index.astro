@@ -6,10 +6,13 @@ import StartFlow from '../components/StartFlow.astro';
 import TrackCard from '../components/TrackCard.astro';
 import banner from '../../../images/banner.png';
 import { loadSiteNav } from '../lib/repo';
+import { isPatternSection, isPatternResources } from '../lib/readme-nav';
 import { BANNER_ALT, HERO_HEADING } from '../lib/site';
 
 const nav = loadSiteNav();
-const sections = nav.sections.filter((s) => s.items.length > 0);
+const patterns = nav.sections.find(isPatternSection);
+const resources = nav.sections.find(isPatternResources);
+const sections = nav.sections.filter((s) => s !== patterns && s !== resources && s.items.length > 0);
 ---
 <Base>
   <section class="hero">
@@ -20,8 +23,23 @@ const sections = nav.sections.filter((s) => s.items.length > 0);
     <Image src={banner} alt={BANNER_ALT} class="hero-banner" widths={[640, 1024]} sizes="(max-width: 1000px) 100vw, 55vw" loading="eager" />
   </section>
 
+  {patterns && (
+    <section class="patterns" id={patterns.slug} aria-labelledby="patterns-title">
+      <div>
+        <h2 id="patterns-title">{patterns.title}</h2>
+        {patterns.blurb && <p>{patterns.blurb}</p>}
+        {resources && (
+          <nav id={resources.slug} aria-label={resources.title}>
+            <NavList items={resources.items} />
+          </nav>
+        )}
+      </div>
+      <NavList items={patterns.items.map((item) => ({ ...item, children: [] }))} compact />
+    </section>
+  )}
+
   <section class="choose" id="tracks" aria-labelledby="tracks-title">
-    <h2 id="tracks-title">Pick a track</h2>
+    <h2 id="tracks-title">Hands-On Labs</h2>
     <StartFlow startHere={nav.startHere} fork>
       <div class="track-cards">
         {nav.tracks.map((track, i) => <TrackCard track={track} alt={i % 2 === 1} />)}
@@ -30,8 +48,8 @@ const sections = nav.sections.filter((s) => s.items.length > 0);
   </section>
 
   {sections.map((section) => (
-    <section class="workstation" aria-labelledby={`sec-${section.slug}`}>
-      <h2 id={`sec-${section.slug}`}>{section.title}</h2>
+    <section class="workstation" id={section.slug} aria-labelledby={`sec-${section.slug}`}>
+      <h2 id={`sec-${section.slug}`}>{section.title.replace(/^AI Workstation Setup$/, 'Workstation Setup')}</h2>
       <NavList items={section.items} ordered compact />
     </section>
   ))}

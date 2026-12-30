@@ -1,4 +1,10 @@
-# Share warm workers across idle sessions
+# When is it worth keeping idle workers ready?
+
+- [AAAP-007 · Warm worker pools](cost-performance/warm-worker-pools.md) — Budget for correlated bursts as well as idle time.
+
+## Field example
+
+### Share warm workers across idle sessions
 
 A support agent may wait minutes for a reply after spending seconds on a request. Reserving a worker for every open conversation ties compute cost to session count, even when little work is running.
 

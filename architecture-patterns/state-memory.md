@@ -1,4 +1,10 @@
-# Keep the workspace independent of the worker
+# What needs to survive between turns?
+
+- [AAAP-006 · Versioned agent workspaces](state-memory/durable-workspace.md) — Resume a conversation and its files at a consistent revision.
+
+## Field example
+
+### Keep the workspace independent of the worker
 
 An agent edits a file during one turn and opens it during the next. Restoring the conversation alone can make the agent remember the edit even when the file is gone.
 

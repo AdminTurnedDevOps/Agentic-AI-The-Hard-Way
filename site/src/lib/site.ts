@@ -3,7 +3,7 @@ export const HERO_HEADING = 'Agentic AI For The Field.';
 export const BANNER_ALT =
   'Agentic AI workloads architecture: AI agent, orchestrator, and task execution with feedback and human-in-the-loop review';
 export const SITE_DESCRIPTION =
-  'Hands-on labs for running AI agents on Kubernetes: kagent, agentgateway, MCP, Agent Substrate, and more.';
+  'Architecture patterns and hands-on labs for running AI agents on Kubernetes, covering isolation, identity, MCP, inference, recovery and cost.';
 
 export function plural(count: number, noun: string): string {
   return `${count} ${noun}${count === 1 ? '' : 's'}`;

@@ -8,7 +8,7 @@ import Search from '../components/Search.astro';
 import { THEME_SCRIPT } from '../lib/theme-script.mjs';
 import { SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
 import { REPO_URL } from '../lib/routes';
-import { firstLabRoute } from '../lib/readme-nav';
+import { isPatternSection } from '../lib/readme-nav';
 import { loadSiteNav } from '../lib/repo';
 
 interface Props {
@@ -20,7 +20,7 @@ const nav = loadSiteNav();
 const prereqItem = nav.startHere.items.find((i) => i.type === 'lab');
 const prereqHref = prereqItem && prereqItem.type === 'lab' ? prereqItem.route : null;
 const workstation = nav.sections.find((s) => /workstation/i.test(s.title));
-const workstationHref = workstation ? firstLabRoute(workstation) : null;
+const patterns = nav.sections.find(isPatternSection);
 ---
 <!doctype html>
 <html lang="en">
@@ -37,9 +37,10 @@ const workstationHref = workstation ? firstLabRoute(workstation) : null;
     <header class="site-header">
       <a class="wordmark" href="/">{SITE_NAME}</a>
       <nav class="site-nav" aria-label="Site">
-        <a href="/#tracks">Tracks</a>
+        {patterns && <a href={`/#${patterns.slug}`}>{patterns.title}</a>}
+        <a href="/#tracks">Hands-On Labs</a>
+        {workstation && <a href={`/#${workstation.slug}`}>Workstation Setup</a>}
         {prereqHref && <a href={prereqHref}>Prerequisites</a>}
-        {workstationHref && <a href={workstationHref}>Workstation</a>}
         <a href={REPO_URL}>GitHub</a>
       </nav>
       <Search />

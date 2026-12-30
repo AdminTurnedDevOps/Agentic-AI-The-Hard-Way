@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 538" width="1100" height="538" role="img" aria-labelledby="title desc">
+<title id="title">Stateful agent recovery — The missing receipt</title>
+<desc id="desc">The worker exits after ticket 901 is stored. Turn 17 and pending intent 42 survive. Reconciliation finds the ticket before committing turn 18.</desc>
+<g font-family="Arial, Helvetica, sans-serif" fill="#182e42">
+<rect width="1100" height="538" fill="#ffffff"/>
+<rect x="28" y="26" width="6" height="59" rx="2" fill="#096356"/>
+<text x="54" y="47" font-size="19" fill="#096356" font-weight="700">AAAP-001   /   Failure and recovery</text>
+<text x="54" y="82" font-size="31" font-weight="700">A missing receipt does not mean a missing ticket</text>
+<rect x="510" y="117" width="275" height="347" rx="12" fill="#fff1e2"/>
+<rect x="797" y="117" width="275" height="347" rx="12" fill="#e0f4ee"/>
+<g font-size="21" font-weight="700" text-anchor="middle">
+<text x="367" y="156" fill="#235f93">Before dispatch</text>
+<text x="647" y="156" fill="#974520">After worker loss</text>
+<text x="934" y="156" fill="#096356">After reconciliation</text>
+</g>
+<g stroke="#bdcbd7"><path d="M28 179 H1072 M28 249 H1072 M28 319 H1072 M28 389 H1072"/></g>
+<g font-size="21" transform="translate(0 222)"><text x="32" font-weight="700">Worker memory</text><text x="367" text-anchor="middle">Preparing turn 18</text><text x="647" text-anchor="middle" fill="#863717">Lost</text><text x="934" text-anchor="middle" fill="#095248">Restored on worker B</text></g>
+<g font-size="21" transform="translate(0 292)"><text x="32" font-weight="700">Checkpoint</text><text x="367" text-anchor="middle">Turn 17</text><text x="647" text-anchor="middle" fill="#863717">Turn 17</text><text x="934" text-anchor="middle" fill="#095248">Turn 18</text></g>
+<g font-size="21" transform="translate(0 362)"><text x="32" font-weight="700">Intent ledger</text><text x="367" text-anchor="middle">42 pending</text><text x="647" text-anchor="middle" fill="#863717">42 pending</text><text x="934" text-anchor="middle" fill="#095248">42 linked to ticket 901</text></g>
+<g font-size="21" transform="translate(0 432)"><text x="32" font-weight="700">Ticket service</text><text x="367" text-anchor="middle">No ticket</text><text x="647" text-anchor="middle" fill="#863717">Ticket 901 saved</text><text x="934" text-anchor="middle" fill="#095248">Same ticket 901</text></g>
+<text x="32" y="506" font-size="20" fill="#536679">Recovery decision   /   Look up operation 42 before sending another create request.</text>
+</g>
+</svg>

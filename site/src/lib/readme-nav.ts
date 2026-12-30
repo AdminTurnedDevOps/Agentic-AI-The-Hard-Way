@@ -2,7 +2,7 @@ import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import { toString } from 'mdast-util-to-string';
 import type { Heading, Link, List, ListItem, Node, Paragraph, Root, RootContent } from 'mdast';
-import { parseRepoUrl, repoPathToRoute, type TargetKind } from './routes';
+import { parseRepoUrl, repoPathToRoute, resolveRelativeMd, type TargetKind } from './routes';
 
 export interface LabItem { type: 'lab'; title: string; repoPath: string; kind: TargetKind; route: string; comingSoon: boolean; notes: string[]; children: NavItem[] }
 export interface SoonItem { type: 'soon'; title: string; notes: string[]; children: NavItem[] }
@@ -34,6 +34,9 @@ export interface NavTrack {
 }
 
 export interface SiteNav { intro: string; startHere: NavGroup; sections: NavGroup[]; tracks: NavTrack[] }
+
+export const isPatternSection = (group: NavGroup) => group.kind === 'section' && group.slug === 'architecture-patterns';
+export const isPatternResources = (group: NavGroup) => group.kind === 'section' && group.slug === 'pattern-resources';
 
 export interface RepoFs {
   exists(repoPath: string, kind: TargetKind): boolean;
@@ -144,6 +147,7 @@ export function parseReadmeNav(markdown: string, fs: RepoFs): SiteNav {
     if (!heading) return;
     const { group, scenarios } = heading;
     if (scenarios.length === 0) {
+      group.blurb = heading.blurb;
       sections.push(group);
     } else if (group.items.length > 0) {
       throw new ReadmeNavError(`README.md:${heading.line}: "## ${group.title}" has its own lab list and "###" scenarios; a track holds only scenarios`);
@@ -203,6 +207,43 @@ export function parseReadmeNav(markdown: string, fs: RepoFs): SiteNav {
 
 export function allScenarios(nav: SiteNav): NavGroup[] {
   return nav.tracks.flatMap((t) => t.scenarios);
+}
+
+/** Catalog indexes and their articles have independent previous/next sequences. */
+export function pageSequence(group: NavGroup, item: LabItem) {
+  const pages = flattenLabs(group);
+  if (isPatternSection(group)) {
+    const isIndex = group.items.includes(item);
+    return {
+      noun: isIndex ? 'category' : 'pattern',
+      pages: pages.filter((page) => group.items.includes(page) === isIndex),
+    };
+  }
+  return { noun: isPatternResources(group) ? 'resource' : 'lab', pages };
+}
+
+/** Derive return links from pattern Markdown without changing the labs' track or order. */
+export function patternsByLab(nav: SiteNav, read: (path: string) => string): Map<string, LabItem[]> {
+  const byRoute = new Map<string, LabItem[]>();
+  const section = nav.sections.find(isPatternSection);
+  if (!section) return byRoute;
+  const labRoutes = new Set(allScenarios(nav).flatMap(flattenLabs).map((lab) => lab.route));
+  const parser = unified().use(remarkParse);
+  for (const pattern of flattenLabs(section)) {
+    // A category already links to its articles. Only the articles should link back from labs.
+    if (pattern.kind !== 'file' || pattern.children.length > 0) continue;
+    const links = linksIn(parser.parse(read(pattern.repoPath)));
+    for (const { url } of links) {
+      const target = parseRepoUrl(url) ?? resolveRelativeMd(url, pattern.repoPath);
+      if (!target) continue;
+      const route = repoPathToRoute(target.repoPath, target.kind);
+      if (!labRoutes.has(route)) continue;
+      const patterns = byRoute.get(route) ?? [];
+      if (!patterns.includes(pattern)) patterns.push(pattern);
+      byRoute.set(route, patterns);
+    }
+  }
+  return byRoute;
 }
 
 /** Scenario and lab totals for a track's card on the home page. */

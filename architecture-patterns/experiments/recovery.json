@@ -1,0 +1,523 @@
+{
+  "node": "v22.22.3",
+  "os": "darwin",
+  "arch": "arm64",
+  "results": [
+    {
+      "mode": "unkeyed",
+      "fault": "before",
+      "duplicates": 0,
+      "p50": 31.54,
+      "p95": 33.901,
+      "samples": [
+        {
+          "milliseconds": 31.609,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 34.714,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 32.311,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.54,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.985,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.884,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 29.864,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.662,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.97,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 32.455,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 33.901,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.623,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 29.621,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.423,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.434,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.729,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.987,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 29.138,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.779,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.091,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.224,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.305,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.99,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 29.737,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.315,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.46,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 28.702,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.769,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 32.509,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 32.837,
+          "tickets": 1
+        }
+      ]
+    },
+    {
+      "mode": "keyed",
+      "fault": "before",
+      "duplicates": 0,
+      "p50": 30.471,
+      "p95": 32.436,
+      "samples": [
+        {
+          "milliseconds": 30.107,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 32.436,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 29.651,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.521,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 29.505,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.215,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 29.437,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 29.336,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.815,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.783,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 32.81,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.005,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.534,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 32.045,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 29.13,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.691,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.865,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.476,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.126,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 29.538,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 29.267,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.132,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.928,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.025,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.471,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.571,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.205,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.438,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.273,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.439,
+          "tickets": 1
+        }
+      ]
+    },
+    {
+      "mode": "unkeyed",
+      "fault": "after",
+      "duplicates": 30,
+      "p50": 31.439,
+      "p95": 35.336,
+      "samples": [
+        {
+          "milliseconds": 31.604,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 33.706,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 34.415,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 35.336,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 31.439,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 31.481,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 32.316,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 31.29,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 30.602,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 32.43,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 31.435,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 31.165,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 29.388,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 32.586,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 35.521,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 30.378,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 30.156,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 30.269,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 30.244,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 32.382,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 32.296,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 29.136,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 31.472,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 31.061,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 32.378,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 32.419,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 31.654,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 28.346,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 31.432,
+          "tickets": 2
+        },
+        {
+          "milliseconds": 30.104,
+          "tickets": 2
+        }
+      ]
+    },
+    {
+      "mode": "keyed",
+      "fault": "after",
+      "duplicates": 0,
+      "p50": 27.293,
+      "p95": 30.698,
+      "samples": [
+        {
+          "milliseconds": 25.524,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 25.14,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 26.306,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 26.203,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 25.588,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 27.358,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 25.354,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 27.363,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 27.638,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 31.475,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 28.561,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 28.422,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 27.595,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 25.632,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 26.447,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 25.816,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 27.293,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 26.805,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 28.639,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 28.392,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 27.453,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 25.522,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 26.29,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 26.307,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 25.854,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 28.239,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 29.502,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 30.698,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 28.489,
+          "tickets": 1
+        },
+        {
+          "milliseconds": 28.544,
+          "tickets": 1
+        }
+      ]
+    }
+  ]
+}

@@ -65,7 +65,7 @@ export function initSearch(): void {
         const data = await Promise.all(results.results.slice(0, 8).map((r) => r.data()));
         if (mine !== sequence) return;
         if (data.length === 0) {
-          message(`No labs match "${term}".`);
+          message(`No pages match "${term}".`);
           return;
         }
         show(

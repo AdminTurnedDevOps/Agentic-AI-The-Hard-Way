@@ -1,4 +1,10 @@
-# One sandbox per run
+# Which parts of an agent run need their own sandbox?
+
+- [AAAP-002 · One sandbox per run](agent-execution-isolation/sandbox-per-run.md) — Choose the lifetime of a trust boundary.
+
+## Field example
+
+### One sandbox per run
 
 Two customers ask an agent to inspect repositories that both contain a file named `config.yaml`. If the runs share a working directory, one answer can include the other customer's settings.
 

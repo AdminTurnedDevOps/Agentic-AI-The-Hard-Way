@@ -1,10 +1,12 @@
 ---
 import Base from './Base.astro';
 import NavList from '../components/NavList.astro';
-import type { LabItem, NavGroup, NavTrack } from '../lib/readme-nav';
+import { type LabItem, type NavGroup, type NavTrack } from '../lib/readme-nav';
+import { loadSiteNav } from '../lib/repo';
 
 interface Props {
   title: string;
+  noun: string;
   route: string;
   github: string;
   group: NavGroup | null;
@@ -13,11 +15,13 @@ interface Props {
   prev: LabItem | null;
   next: LabItem | null;
 }
-const { title, route, github, group, track, position, prev, next } = Astro.props;
+const { title, noun, route, github, group, track, position, prev, next } = Astro.props;
+const catalog = noun !== 'lab' && group;
+const related = loadSiteNav().patternsByLab.get(route);
 ---
 <Base title={title}>
-  <div class="lab-layout">
-    <nav class="lab-side" aria-label={group ? `${group.title} labs` : 'Labs'}>
+  <div class:list={['lab-layout', { 'catalog-page': catalog }]}>
+    <nav class="lab-side" aria-label={catalog ? catalog.title : group ? `${group.title} labs` : 'Labs'}>
       {group ? (
         <details class="side-menu" open data-side-menu>
           <summary>{group.title}</summary>
@@ -28,7 +32,7 @@ const { title, route, github, group, track, position, prev, next } = Astro.props
               <NavList items={group.beforeYouStart} current={route} />
             </>
           )}
-          <NavList items={group.items} current={route} ordered />
+          <NavList items={group.items} current={route} ordered={!catalog} />
         </details>
       ) : (
         <p class="side-orphan">This page isn't in the README's lab list yet. <a href="/#tracks">All tracks</a></p>
@@ -38,12 +42,24 @@ const { title, route, github, group, track, position, prev, next } = Astro.props
       <header class="lab-head">
         <h1 data-pagefind-meta="title">{title}</h1>
         <div class="lab-meta" data-pagefind-ignore>
-          {group && <span>{track && <><a href={track.route}>{track.title}</a> / </>}{group.title}{position && ` / lab ${position.index} of ${position.total}`}</span>}
+          {group && (
+            <span>
+              {track && <><a href={track.route}>{track.title}</a> / </>}
+              {catalog ? <a href={`/#${group.slug}`}>{group.title}</a> : group.title}
+              {position && ` / ${noun} ${position.index} of ${position.total}`}
+            </span>
+          )}
           <a href={github}>View on GitHub</a>
         </div>
       </header>
       <div class="prose"><slot /></div>
-      <nav class="prev-next" aria-label="Previous and next lab" data-pagefind-ignore>
+      {related && (
+        <nav class="related-patterns" aria-label="Related architecture patterns" data-pagefind-ignore>
+          <h2>Related architecture patterns</h2>
+          <NavList items={related} />
+        </nav>
+      )}
+      <nav class="prev-next" aria-label={`Previous and next ${noun}`} data-pagefind-ignore>
         {prev ? <a class="sk" href={prev.route} rel="prev">← {prev.title}</a> : <span></span>}
         {next ? <a class="sk-alt" href={next.route} rel="next">{next.title} →</a> : <span></span>}
       </nav>

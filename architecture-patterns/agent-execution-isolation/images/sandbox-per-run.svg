@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 566" width="1100" height="566" role="img" aria-labelledby="title desc">
+<title id="title">One sandbox per run — System architecture</title>
+<desc id="desc">Workers may share hosts. Each sandbox gets separate inputs and explicit permission to export results.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#182e42"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1100" height="566" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="28" y="26" width="6" height="59" rx="2" fill="#096356" stroke="none" stroke-width="2"/>
+<text x="54" y="47" text-anchor="start" font-size="19" font-weight="700" fill="#096356">AAAP-002   /   System architecture</text>
+<text x="54" y="82" text-anchor="start" font-size="31" font-weight="700" fill="#182e42">One sandbox per run</text>
+<rect x="30" y="133" width="260" height="106" rx="12" fill="#e4f0fc" stroke="#235f93" stroke-width="2"/>
+<text x="160" y="181" text-anchor="middle" font-size="23" font-weight="700" fill="#182e42">Run broker</text>
+<text x="160" y="212" text-anchor="middle" font-size="19" font-weight="400" fill="#235f93">trusted input</text>
+<rect x="420" y="133" width="260" height="106" rx="12" fill="#e0f4ee" stroke="#096356" stroke-width="2"/>
+<text x="550" y="181" text-anchor="middle" font-size="23" font-weight="700" fill="#182e42">Scheduler</text>
+<text x="550" y="212" text-anchor="middle" font-size="19" font-weight="400" fill="#096356">resource limits</text>
+<rect x="810" y="133" width="260" height="106" rx="12" fill="#fbecdc" stroke="#974520" stroke-width="2"/>
+<text x="940" y="181" text-anchor="middle" font-size="23" font-weight="700" fill="#182e42">Sandbox A</text>
+<text x="940" y="212" text-anchor="middle" font-size="19" font-weight="400" fill="#974520">customer A</text>
+<rect x="30" y="407" width="260" height="106" rx="12" fill="#edf0f5" stroke="#536679" stroke-width="2"/>
+<text x="160" y="455" text-anchor="middle" font-size="23" font-weight="700" fill="#182e42">Artifact store</text>
+<text x="160" y="486" text-anchor="middle" font-size="19" font-weight="400" fill="#536679">approved output</text>
+<rect x="420" y="407" width="260" height="106" rx="12" fill="#fbecdc" stroke="#974520" stroke-width="2"/>
+<text x="550" y="455" text-anchor="middle" font-size="23" font-weight="700" fill="#182e42">Sandbox B</text>
+<text x="550" y="486" text-anchor="middle" font-size="19" font-weight="400" fill="#974520">customer B</text>
+<rect x="810" y="407" width="260" height="106" rx="12" fill="#edf0f5" stroke="#536679" stroke-width="2"/>
+<text x="940" y="455" text-anchor="middle" font-size="23" font-weight="700" fill="#182e42">Egress policy</text>
+<text x="940" y="486" text-anchor="middle" font-size="19" font-weight="400" fill="#536679">allowlist</text>
+<path d="M292 186 L414 186" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="355" y="173" text-anchor="middle" font-size="18" font-weight="700" fill="#536679">request</text>
+<path d="M682 186 L804 186" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="745" y="173" text-anchor="middle" font-size="18" font-weight="700" fill="#536679">allocate</text>
+<path d="M550 241 L550 400" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="493" y="306" width="114" height="34" rx="10" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="550" y="329" text-anchor="middle" font-size="18" font-weight="700" fill="#536679">allocate</text>
+<path d="M160 241 L160 400" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="108.5" y="306" width="103" height="34" rx="10" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="160" y="329" text-anchor="middle" font-size="18" font-weight="700" fill="#536679">publish</text>
+<path d="M940 241 L940 400" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="899.5" y="306" width="81" height="34" rx="10" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="940" y="329" text-anchor="middle" font-size="18" font-weight="700" fill="#536679">check</text>
+<path d="M682 460 L804 460" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="745" y="447" text-anchor="middle" font-size="18" font-weight="700" fill="#536679">check</text>
+</g>
+</svg>

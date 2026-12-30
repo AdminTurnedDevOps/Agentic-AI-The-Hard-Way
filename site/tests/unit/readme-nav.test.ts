@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   allLabs, allScenarios, countItems, findGroupForRoute, firstLabRoute, flattenLabs, navRepoPaths, parseReadmeNav, ReadmeNavError, slugify,
-  trackTotals, type RepoFs,
+  isPatternSection, pageSequence, patternsByLab, trackTotals, type RepoFs,
 } from '../../src/lib/readme-nav';
 
 const R = 'https://github.com/AdminTurnedDevOps/Agentic-AI-The-Hard-Way';
@@ -209,6 +209,64 @@ describe('helpers', () => {
     const [running, sandboxes] = nav().tracks;
     expect(trackTotals(running)).toEqual({ scenarios: 2, labs: 4, soon: 5 });
     expect(trackTotals(sandboxes)).toEqual({ scenarios: 2, labs: 1, soon: 0 });
+  });
+});
+
+describe('architecture patterns', () => {
+  it('keeps category and article navigation separate, including folder backlinks', () => {
+    const catalog = `## Architecture Patterns
+
+- [Recovery](${R}/blob/main/catalog/recovery.md)
+  - [Checkpoint](${R}/blob/main/catalog/recovery/checkpoint.md)
+  - [Replay](${R}/blob/main/catalog/recovery/replay.md)
+- [Isolation](${R}/blob/main/catalog/isolation.md)
+  - [Sandbox](${R}/blob/main/catalog/isolation/sandbox.md)
+`;
+    const files: Record<string, string> = {
+      ...FILES,
+      'catalog/recovery.md': '[Setup](../beta/one.md)',
+      'catalog/recovery/checkpoint.md': '[Lab](../../beta/one.md)',
+      'catalog/recovery/replay.md': '[Another pattern](checkpoint.md)',
+      'catalog/isolation.md': 'Isolation',
+      'catalog/isolation/sandbox.md': `[App](${R}/tree/main/the-broken-apps/app)`,
+    };
+    const parsed = parseReadmeNav(FIXTURE + '\n' + catalog, stubFs(files, ['the-broken-apps/app']));
+    const section = parsed.sections.find(isPatternSection)!;
+    const [recovery, checkpoint, replay, isolation, sandbox] = flattenLabs(section);
+    expect(pageSequence(section, isolation)).toEqual({ noun: 'category', pages: [recovery, isolation] });
+    expect(pageSequence(section, replay)).toEqual({ noun: 'pattern', pages: [checkpoint, replay, sandbox] });
+    const related = patternsByLab(parsed, (file) => files[file]);
+    expect(related.get('/beta/one/')).toEqual([checkpoint]);
+    expect(related.get('/the-broken-apps/app/')).toEqual([sandbox]);
+    expect(related.has(checkpoint.route)).toBe(false);
+  });
+
+  it('keeps the catalog separate from lab counts and indexes each pattern once per lab', () => {
+    const catalog = `## Architecture Patterns
+
+Choose a design.
+
+- [Recovery](${R}/blob/main/architecture-patterns/recovery.md)
+  - What state survives?
+- [Storage](${R}/blob/main/architecture-patterns/storage.md)
+`;
+    const files: Record<string, string> = {
+      ...FILES,
+      'architecture-patterns/recovery.md': '[Checkpoint](../beta/one.md#save) [Restore](../beta/one.md#load) [Storage](storage.md)',
+      'architecture-patterns/storage.md': `[Files](${R}/blob/main/beta/one.md) [External](https://example.org)`,
+    };
+    const parsed = parseReadmeNav(FIXTURE + '\n' + catalog, stubFs(files, ['the-broken-apps/app']));
+    expect(parsed.tracks).toEqual(nav().tracks);
+    const section = parsed.sections.find(isPatternSection)!;
+    expect(section.blurb).toBe('Choose a design.');
+    expect(section.items[0]).toMatchObject({ notes: ['What state survives?'] });
+    const related = patternsByLab(parsed, (file) => files[file]);
+    expect([...related.keys()]).toEqual(['/beta/one/']);
+    expect(related.get('/beta/one/')?.map((p) => p.title)).toEqual(['Recovery', 'Storage']);
+  });
+
+  it('does not require a catalog in older READMEs', () => {
+    expect(patternsByLab(nav(), () => '').size).toBe(0);
   });
 });
 

@@ -1,4 +1,10 @@
-# Separate tools by privilege
+# Which tools should share a server?
+
+- [AAAP-004 · Privilege-separated MCP tools](mcp-tool-infrastructure/privilege-separated-tools.md) — Keep diagnostics available when write access is disabled.
+
+## Field example
+
+### Separate tools by privilege
 
 A troubleshooting agent needs logs on every incident. Restarting a workload requires separate approval. Putting both operations behind one server credential gives that server enough access to do both.
 

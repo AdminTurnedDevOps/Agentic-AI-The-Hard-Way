@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 721" width="1100" height="721" role="img" aria-labelledby="title desc">
+<title id="title">One sandbox per run — Request sequence</title>
+<desc id="desc">A slot becomes reusable only after the worker has detached the previous run’s state.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#182e42"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1100" height="721" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="28" y="26" width="6" height="59" rx="2" fill="#096356" stroke="none" stroke-width="2"/>
+<text x="54" y="47" text-anchor="start" font-size="19" font-weight="700" fill="#096356">AAAP-002   /   Request sequence</text>
+<text x="54" y="82" text-anchor="start" font-size="31" font-weight="700" fill="#182e42">One sandbox per run</text>
+<rect x="14" y="113" width="236" height="53" rx="10" fill="#e4f0fc" stroke="none" stroke-width="2"/>
+<text x="132" y="147" text-anchor="middle" font-size="22" font-weight="700" fill="#182e42">Broker</text>
+<path d="M132 166 L132 696" fill="none" stroke="#9caebc" stroke-width="1.7" stroke-dasharray="6 5"/>
+<rect x="292" y="113" width="236" height="53" rx="10" fill="#e0f4ee" stroke="none" stroke-width="2"/>
+<text x="410" y="147" text-anchor="middle" font-size="22" font-weight="700" fill="#182e42">Worker</text>
+<path d="M410 166 L410 696" fill="none" stroke="#9caebc" stroke-width="1.7" stroke-dasharray="6 5"/>
+<rect x="572" y="113" width="236" height="53" rx="10" fill="#e0f4ee" stroke="none" stroke-width="2"/>
+<text x="690" y="147" text-anchor="middle" font-size="22" font-weight="700" fill="#182e42">Sandbox</text>
+<path d="M690 166 L690 696" fill="none" stroke="#9caebc" stroke-width="1.7" stroke-dasharray="6 5"/>
+<rect x="850" y="113" width="236" height="53" rx="10" fill="#fbecdc" stroke="none" stroke-width="2"/>
+<text x="968" y="147" text-anchor="middle" font-size="22" font-weight="700" fill="#182e42">Artifacts</text>
+<path d="M968 166 L968 696" fill="none" stroke="#9caebc" stroke-width="1.7" stroke-dasharray="6 5"/>
+<rect x="152.5" y="193" width="237" height="32" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="271" y="216" text-anchor="middle" font-size="19" font-weight="400" fill="#182e42">Reserve a clean slot</text>
+<path d="M136 231 L404 231" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="127" y="226" width="10" height="10" rx="5" fill="#096356" stroke="none" stroke-width="2"/>
+<rect x="21" y="202" width="35" height="35" rx="17" fill="#096356" stroke="none" stroke-width="2"/>
+<text x="38.5" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1</text>
+<rect x="405" y="266" width="290" height="32" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="550" y="289" text-anchor="middle" font-size="19" font-weight="400" fill="#182e42">Create isolated workspace</text>
+<path d="M414 304 L684 304" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="405" y="299" width="10" height="10" rx="5" fill="#096356" stroke="none" stroke-width="2"/>
+<rect x="21" y="275" width="35" height="35" rx="17" fill="#096356" stroke="none" stroke-width="2"/>
+<text x="38.5" y="299" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">2</text>
+<rect x="303" y="339" width="216" height="32" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="411" y="362" text-anchor="middle" font-size="19" font-weight="400" fill="#182e42">Mount scoped input</text>
+<path d="M136 377 L684 377" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="127" y="372" width="10" height="10" rx="5" fill="#096356" stroke="none" stroke-width="2"/>
+<rect x="21" y="348" width="35" height="35" rx="17" fill="#096356" stroke="none" stroke-width="2"/>
+<text x="38.5" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">3</text>
+<rect x="694.5" y="412" width="269" height="32" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="829" y="435" text-anchor="middle" font-size="19" font-weight="400" fill="#182e42">Submit permitted output</text>
+<path d="M694 450 L962 450" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="685" y="445" width="10" height="10" rx="5" fill="#096356" stroke="none" stroke-width="2"/>
+<rect x="21" y="421" width="35" height="35" rx="17" fill="#096356" stroke="none" stroke-width="2"/>
+<text x="38.5" y="445" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">4</text>
+<rect x="710.5" y="485" width="237" height="32" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="829" y="508" text-anchor="middle" font-size="19" font-weight="400" fill="#182e42">Confirm durable copy</text>
+<path d="M964 523 L696 523" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="963" y="518" width="10" height="10" rx="5" fill="#974520" stroke="none" stroke-width="2"/>
+<rect x="21" y="494" width="35" height="35" rx="17" fill="#974520" stroke="none" stroke-width="2"/>
+<text x="38.5" y="518" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">5</text>
+<rect x="394" y="558" width="312" height="32" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="550" y="581" text-anchor="middle" font-size="19" font-weight="400" fill="#182e42">Stop run and detach storage</text>
+<path d="M414 596 L684 596" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="405" y="591" width="10" height="10" rx="5" fill="#096356" stroke="none" stroke-width="2"/>
+<rect x="21" y="567" width="35" height="35" rx="17" fill="#096356" stroke="none" stroke-width="2"/>
+<text x="38.5" y="591" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">6</text>
+<rect x="120.5" y="631" width="301" height="32" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="271" y="654" text-anchor="middle" font-size="19" font-weight="400" fill="#182e42">Release slot after cleanup</text>
+<path d="M406 669 L138 669" fill="none" stroke="#182e42" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="405" y="664" width="10" height="10" rx="5" fill="#974520" stroke="none" stroke-width="2"/>
+<rect x="21" y="640" width="35" height="35" rx="17" fill="#974520" stroke="none" stroke-width="2"/>
+<text x="38.5" y="664" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">7</text>
+</g>
+</svg>
